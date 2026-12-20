@@ -1,3 +1,6 @@
+import { initDeliveryMap } from './delivery-map.js';
+import { initHeroMotion } from './hero-motion.js';
+
 /* --- TABELA DE TAXAS DE ENTREGA (Caldas Novas) --- */
 // O sistema normaliza o texto (ignora acentos e maiúsculas)
 const DELIVERY_RATES = {
@@ -46,7 +49,7 @@ const MENU_ITEMS = [
       description: '2 pizzas grandes de sal + 1 refrigerante de 2 litros (Coca-Cola, Fanta ou Guaraná Antárctica).',
       price: 99.00,
       category: 'combos',
-      image: 'https://res.cloudinary.com/dxplpg36m/image/upload/v1769208962/Gemini_Generated_Image_o1yivo1yivo1yivo_whdw4k.png',
+      image: 'https://res.cloudinary.com/dxplpg36m/image/upload/w_800,f_webp,q_auto/v1769208962/Gemini_Generated_Image_o1yivo1yivo1yivo_whdw4k.png',
       isPromo: true
     },
     {
@@ -55,7 +58,7 @@ const MENU_ITEMS = [
       description: '1 pizza grande de sal + 1 pizza grande doce + 1 refrigerante de 2 litros (Coca-Cola, Fanta ou Guaraná Antárctica).',
       price: 91.00,
       category: 'combos',
-      image: 'https://res.cloudinary.com/dxplpg36m/image/upload/v1769207797/Gemini_Generated_Image_33hyd933hyd933hy_xa9lsy.png',
+      image: 'https://res.cloudinary.com/dxplpg36m/image/upload/w_800,f_webp,q_auto/v1769207797/Gemini_Generated_Image_33hyd933hyd933hy_xa9lsy.png',
       isPromo: true
     },
 
@@ -74,7 +77,7 @@ const MENU_ITEMS = [
       description: 'Molho de tomate, queijo mussarela, azeitona e orégano.',
       price: 46.99,
       category: 'tradicionais',
-      image: 'https://img.freepik.com/fotos-gratis/aproximar-se-da-deliciosa-pizza_23-2150852113.jpg?t=st=1769207380~exp=1769210980~hmac=fd4c858114b1a58f42d56577780f977102c16eb4f9fade2aa0a548eee7d8ee0bhttps://res.cloudinary.com/dxplpg36m/image/upload/v1769208962/Gemini_Generated_Image_o1yivo1yivo1yivo_whdw4k.png'
+      image: 'https://img.freepik.com/fotos-gratis/aproximar-se-da-deliciosa-pizza_23-2150852113.jpg'
     },
     {
       id: 'frango-cheddar',
@@ -82,7 +85,7 @@ const MENU_ITEMS = [
       description: 'Molho de tomate, frango desfiado temperado, queijo cheddar, queijo mussarela, azeitona e orégano.',
       price: 46.99,
       category: 'tradicionais',
-      image: 'https://res.cloudinary.com/dxplpg36m/image/upload/v1769213019/Pizza_Frango_com_Cheddar_snce0i.png'
+      image: 'https://res.cloudinary.com/dxplpg36m/image/upload/w_800,f_webp,q_auto/v1769213019/Pizza_Frango_com_Cheddar_snce0i.png'
     },
     {
       id: 'frango-catupiry',
@@ -90,7 +93,7 @@ const MENU_ITEMS = [
       description: 'Molho de tomate, frango desfiado temperado, catupiry, queijo mussarela, cebola, azeitona e orégano.',
       price: 46.99,
       category: 'tradicionais',
-      image: 'https://res.cloudinary.com/dxplpg36m/image/upload/v1769212707/Pizza_Frango_com_Catupiry_ccpt5j.png'
+      image: 'https://res.cloudinary.com/dxplpg36m/image/upload/w_800,f_webp,q_auto/v1769212707/Pizza_Frango_com_Catupiry_ccpt5j.png'
     },
     {
       id: 'frango-bacon',
@@ -98,7 +101,7 @@ const MENU_ITEMS = [
       description: 'Molho de tomate, frango desfiado temperado, queijo mussarela, bacon, azeitona e orégano.',
       price: 46.99,
       category: 'tradicionais',
-      image: 'https://res.cloudinary.com/dxplpg36m/image/upload/v1769212837/Pizza_Frango_com_Bacon_vcyta7.png'
+      image: 'https://res.cloudinary.com/dxplpg36m/image/upload/w_800,f_webp,q_auto/v1769212837/Pizza_Frango_com_Bacon_vcyta7.png'
     },
     {
       id: 'portuguesa',
@@ -106,7 +109,7 @@ const MENU_ITEMS = [
       description: 'Molho de tomate, presunto, queijo mussarela, ovo cozido, pimentão, cebola, azeitona e orégano.',
       price: 46.99,
       category: 'tradicionais',
-      image: 'https://res.cloudinary.com/dxplpg36m/image/upload/v1769212610/Pizza_Portuguesa_ypkxsx.png'
+      image: 'https://res.cloudinary.com/dxplpg36m/image/upload/w_800,f_webp,q_auto/v1769212610/Pizza_Portuguesa_ypkxsx.png'
     },
     {
       id: 'quatro-queijos',
@@ -114,7 +117,7 @@ const MENU_ITEMS = [
       description: 'Molho de tomate, queijo mussarela, catupiry, cheddar, parmesão e orégano.',
       price: 46.99,
       category: 'tradicionais',
-      image: 'https://res.cloudinary.com/dxplpg36m/image/upload/v1769212223/Pizza_Quatro_Queijos_tx9ory.png'
+      image: 'https://res.cloudinary.com/dxplpg36m/image/upload/w_800,f_webp,q_auto/v1769212223/Pizza_Quatro_Queijos_tx9ory.png'
     },
     {
       id: 'bacon',
@@ -122,7 +125,7 @@ const MENU_ITEMS = [
       description: 'Molho de tomate, bacon crocante, queijo mussarela, presunto, calabresa, tomate e orégano.',
       price: 46.99,
       category: 'tradicionais',
-      image: 'https://res.cloudinary.com/dxplpg36m/image/upload/v1769212029/Pizza_de_Bacon_ezn5vt.png'
+      image: 'https://res.cloudinary.com/dxplpg36m/image/upload/w_800,f_webp,q_auto/v1769212029/Pizza_de_Bacon_ezn5vt.png'
     },
     {
       id: 'moda-casa',
@@ -130,7 +133,7 @@ const MENU_ITEMS = [
       description: 'Molho de tomate, queijo mussarela, presunto, calabresa, tomate, azeitona e orégano.',
       price: 46.99,
       category: 'tradicionais',
-      image: 'https://res.cloudinary.com/dxplpg36m/image/upload/v1769212299/Pizza_Moda_da_casa_jcyma8.png'
+      image: 'https://res.cloudinary.com/dxplpg36m/image/upload/w_800,f_webp,q_auto/v1769212299/Pizza_Moda_da_casa_jcyma8.png'
     },
 
     // --- PIZZAS DOCES (R$ 36,99) ---
@@ -140,7 +143,7 @@ const MENU_ITEMS = [
       description: 'Massa, chocolate ao leite, queijo mussarela, banana (canela opcional).',
       price: 36.99,
       category: 'doces',
-      image: 'https://res.cloudinary.com/dxplpg36m/image/upload/v1769209956/Gemini_Generated_Image_5smb305smb305smb_po596f.webp'
+      image: 'https://res.cloudinary.com/dxplpg36m/image/upload/w_800,f_webp,q_auto/v1769209956/Gemini_Generated_Image_5smb305smb305smb_po596f.webp'
     },
     {
       id: 'chocolate-morango',
@@ -148,7 +151,7 @@ const MENU_ITEMS = [
       description: 'Massa, queijo mussarela, chocolate e morango.',
       price: 36.99,
       category: 'doces',
-      image: 'https://res.cloudinary.com/dxplpg36m/image/upload/v1769210725/Gemini_Generated_Image_qs6fpvqs6fpvqs6f_sucv17.png'
+      image: 'https://res.cloudinary.com/dxplpg36m/image/upload/w_800,f_webp,q_auto/v1769210725/Gemini_Generated_Image_qs6fpvqs6fpvqs6f_sucv17.png'
     },
 
     // --- BEBIDAS ---
@@ -199,7 +202,7 @@ const MENU_ITEMS = [
       description: 'Garrafa 1,5 Litros',
       price: 10.00,
       category: 'bebidas',
-      image: 'https://res.cloudinary.com/dxplpg36m/image/upload/v1769211324/Gemini_Generated_Image_qdi2ejqdi2ejqdi2_eagrw2.png'
+      image: 'https://res.cloudinary.com/dxplpg36m/image/upload/w_800,f_webp,q_auto/v1769211324/Gemini_Generated_Image_qdi2ejqdi2ejqdi2_eagrw2.png'
     },
     {
       id: 'coca-lata',
@@ -215,7 +218,7 @@ const MENU_ITEMS = [
       description: '350ml',
       price: 5.00,
       category: 'bebidas',
-      image: 'https://res.cloudinary.com/dxplpg36m/image/upload/v1769213654/Fanta_lata_is7zn3.png'
+      image: 'https://res.cloudinary.com/dxplpg36m/image/upload/w_800,f_webp,q_auto/v1769213654/Fanta_lata_is7zn3.png'
     },
     {
       id: 'guarana-lata',
@@ -239,7 +242,7 @@ const MENU_ITEMS = [
       description: '500ml',
       price: 3.00,
       category: 'bebidas',
-      image: 'https://res.cloudinary.com/dxplpg36m/image/upload/v1770088318/9640312_1_z6kdos.webp'
+      image: 'https://res.cloudinary.com/dxplpg36m/image/upload/w_800,f_webp,q_auto/v1770088318/9640312_1_z6kdos.webp'
     },
 ];
 
@@ -251,18 +254,24 @@ const WHATSAPP_NUMBER = "5564993182960"; // Substitua pelo seu número real
 const app = {
     cart: [],
     currentLocationLink: null,
-    mapInstance: null,
     contactMapInstance: null,
-    selectedLat: null,
-    selectedLng: null,
     deliveryFee: 0, 
     
     // --- Inicialização ---
     init: function() {
         this.loadCart();
+        this.deliveryMap = initDeliveryMap(this);
+        initHeroMotion();
         this.renderHome();
         this.renderMenu();
-        this.initParallax();
+        document.addEventListener('error', event => {
+            const image = event.target;
+            if (image instanceof HTMLImageElement && !image.closest(".leaflet-container") && !image.classList.contains('photo-fallback')) {
+                image.classList.add('photo-fallback');
+                image.alt = 'Foto indisponível';
+                image.src = new URL('./assets/mestre.webp', import.meta.url).href;
+            }
+        }, true);
         setTimeout(() => this.initScrollAnimations(), 100);
         
         // Listener para recalcular taxa quando o usuário digitar manualmente
@@ -272,7 +281,7 @@ const app = {
             districtInput.addEventListener('blur', () => this.calculateDeliveryFee());
         }
 
-        lucide.createIcons();
+        window.lucide?.createIcons();
     },
 
     // --- LÓGICA DE ENTREGA E TAXAS ---
@@ -287,7 +296,7 @@ const app = {
         if (districtRaw.length < 3) {
             this.deliveryFee = 0;
             districtLabel.innerText = 'Informe o bairro';
-            this.updateCartUI(); 
+            this.updateCartTotals(); 
             return;
         }
 
@@ -309,24 +318,11 @@ const app = {
         this.deliveryFee = fee;
         districtLabel.innerText = districtRaw; 
         
-        this.updateCartUI(); 
+        this.updateCartTotals(); 
     },
 
-    // --- PARALLAX EFFECT ---
-    initParallax: function() {
-        window.addEventListener('scroll', () => {
-            const heroWrapper = document.querySelector('.hero-video-wrapper');
-            if (!heroWrapper) return;
-
-            const scrolled = window.pageYOffset;
-            if (scrolled < window.innerHeight) {
-                heroWrapper.style.transform = `translateY(${scrolled * 0.5}px)`;
-            }
-        });
-    },
-
-    // --- ANIMAÇÕES DE SCROLL E PARALLAX ---
     initScrollAnimations: function() {
+        if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         const observerOptions = { root: null, rootMargin: '0px', threshold: 0.1 };
         const observer = new IntersectionObserver((entries, observer) => {
             entries.forEach(entry => {
@@ -344,37 +340,14 @@ const app = {
         });
     },
 
-    initParallax: function() {
-        window.addEventListener('scroll', () => {
-            const heroWrapper = document.querySelector('.hero-video-wrapper');
-            if (heroWrapper && window.pageYOffset < window.innerHeight) {
-                heroWrapper.style.transform = `translateY(${window.pageYOffset * 0.5}px)`;
-            }
-        });
-    },
-
     // --- NAVEGAÇÃO ---
-    navigate: function(pageId) {
-        document.querySelectorAll('.page-section').forEach(el => el.classList.add('hidden'));
-        document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
-        
-        const target = document.getElementById(`page-${pageId}`);
-        if(target) target.classList.remove('hidden');
-
-        const navLink = document.querySelector(`.nav-link[data-page="${pageId}"]`);
-        if(navLink) navLink.classList.add('active');
-
-        document.getElementById('mobile-menu').classList.add('hidden');
-        window.scrollTo(0,0);
-        lucide.createIcons();
-    },
-
     toggleMobileMenu: function() {
 
         const menu = document.getElementById('mobile-menu');
         document.querySelectorAll('.mobile-menu a').forEach(el => el.classList.remove('active'));
             const activePage = document.querySelector('.nav-link.active');
         menu.classList.toggle('hidden');
+        document.querySelector('.mobile-menu-btn').setAttribute('aria-expanded', !menu.classList.contains('hidden'));
         if(activePage) {
             const pageId = activePage.getAttribute('data-page');
             const mobileLink = document.querySelector(`.mobile-menu a[data-page="${pageId}"]`);
@@ -395,7 +368,7 @@ const app = {
 
         return `
             <div class="product-card">
-                <div class="card-img-wrapper">
+                <div class="card-img-wrapper ${product.category}">
                     <img src="${product.image}" alt="${product.name}" loading="lazy">
                     ${product.isPromo ? '<span class="promo-tag">PROMOÇÃO</span>' : ''}
                 </div>
@@ -404,7 +377,7 @@ const app = {
                     <p class="card-desc">${product.description}</p>
                     <div class="card-footer">
                         <span class="card-price">R$ ${product.price.toFixed(2).replace('.', ',')}</span>
-                        <button onclick="${buttonAction}" class="btn-add">
+                        <button onclick="${buttonAction}" class="btn-add" aria-label="${buttonText} · ${product.name}">
                             ${buttonText} <i data-lucide="${buttonIcon}" width="16"></i>
                         </button>
                     </div>
@@ -432,12 +405,13 @@ const app = {
         grid.innerHTML = items.length === 0 
             ? '<p class="text-center col-span-full">Nenhum item encontrado.</p>' 
             : items.map(this.createProductCard).join('');
-        lucide.createIcons();
+        window.lucide?.createIcons();
     },
 
     filterMenu: function(category, btnElement) {
         document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.remove('active'));
         btnElement.classList.add('active');
+        document.querySelectorAll('.cat-btn').forEach(btn => btn.setAttribute('aria-pressed', btn === btnElement));
         const searchTerm = document.getElementById('search-input').value;
         this.renderMenu(category, searchTerm);
     },
@@ -456,15 +430,15 @@ const app = {
     // --- PROMOÇÃO DO DIA ---
     openPromoModal: function() {
         const modal = document.getElementById('promo-modal');
-        modal.classList.remove('hidden');
+        modal.showModal();
         const todayIndex = new Date().getDay();
         this.renderWeekDays(todayIndex);
         this.selectPromoDay(todayIndex);
-        lucide.createIcons();
+        window.lucide?.createIcons();
     },
 
     closePromoModal: function() {
-        document.getElementById('promo-modal').classList.add('hidden');
+        document.getElementById('promo-modal').close();
     },
 
     renderWeekDays: function(activeDayIndex) {
@@ -482,6 +456,7 @@ const app = {
 
     selectPromoDay: function(dayIndex) {
         document.querySelectorAll('.day-btn').forEach((btn, idx) => {
+            btn.setAttribute('aria-pressed', idx === dayIndex);
             if(idx === dayIndex) btn.classList.add('active');
             else btn.classList.remove('active');
         });
@@ -516,8 +491,6 @@ const app = {
         this.updateCartUI();
     },
 
-    // Adicione esta variável no topo do objeto app, junto com cart, mapInstance...
-    contactMapInstance: null,
 
     // --- NAVEGAÇÃO (Atualizada) ---
     navigate: function(pageId) {
@@ -531,8 +504,10 @@ const app = {
         if(navLink) navLink.classList.add('active');
 
         document.getElementById('mobile-menu').classList.add('hidden');
-        window.scrollTo(0,0);
-
+        document.querySelector('.mobile-menu-btn').setAttribute('aria-expanded', 'false');
+        target.tabIndex = -1;
+        target.focus({ preventScroll: true });
+        window.scrollTo({ top: 0, behavior: 'instant' });
         // SE FOR A PÁGINA DE CONTATO, INICIA O MAPA
         if (pageId === 'contact') {
             // Pequeno delay para garantir que a div está visível antes de renderizar
@@ -541,7 +516,7 @@ const app = {
             }, 100);
         }
 
-        lucide.createIcons();
+        window.lucide?.createIcons();
     },
 
     // --- MAPA DE CONTATO (Novo) ---
@@ -587,205 +562,10 @@ const app = {
 
     // --- ENDEREÇO & MAPA ---
 
-    // --- BUSCA POR CEP ---
-    fetchAddressByCep: function() {
-        const cepInput = document.getElementById('cust-cep');
-        const statusIcon = document.getElementById('cep-status-icon');
-        const cep = cepInput.value.replace(/\D/g, '');
-
-        if (cep.length !== 8) return; 
-
-        statusIcon.innerHTML = '<i data-lucide="loader-2" width="18"></i>';
-        statusIcon.classList.add('spin-animate');
-        lucide.createIcons();
-
-        fetch(`https://viacep.com.br/ws/${cep}/json/`)
-            .then(response => response.json())
-            .then(data => {
-                statusIcon.classList.remove('spin-animate');
-                if (!data.erro) {
-                    statusIcon.innerHTML = '<i data-lucide="check-circle" width="18"></i>';
-                    statusIcon.classList.add('success');
-                    
-                    document.getElementById('cust-street').value = data.logradouro;
-                    
-                    const districtField = document.getElementById('cust-district');
-                    districtField.value = data.bairro;
-                    
-                    // CORREÇÃO: Preenche Cidade - UF
-                    document.getElementById('cust-city').value = `${data.localidade} - ${data.uf}`;
-                    
-                    document.getElementById('cust-number').focus();
-                    
-                    // Força cálculo
-                    this.calculateDeliveryFee(); 
-                    
-                } else {
-                    alert('CEP não encontrado.');
-                }
-                lucide.createIcons();
-            })
-            .catch(err => {
-                statusIcon.classList.remove('spin-animate');
-                statusIcon.innerHTML = '<i data-lucide="alert-circle" width="18"></i>';
-                statusIcon.classList.add('error');
-                lucide.createIcons();
-            });
-    },
-
-    // --- MAPA MANUAL (Estilo iFood) ---
-    openMapModal: function() {
-        document.getElementById('map-modal').classList.remove('hidden');
-        
-        if (!this.mapInstance) {
-            this.mapInstance = L.map('map-container', { zoomControl: false }).setView([-17.74, -48.62], 15);
-            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap' }).addTo(this.mapInstance);
-            
-            // Cursor Mira
-            document.getElementById('map-container').style.cursor = 'crosshair';
-
-            this.mapInstance.on('movestart', () => { document.querySelector('.center-pin').classList.add('map-moving'); });
-            this.mapInstance.on('moveend', () => { document.querySelector('.center-pin').classList.remove('map-moving'); });
-        }
-        
-        setTimeout(() => { 
-            this.mapInstance.invalidateSize(); 
-            // ATIVA O LOADING NO MODAL
-            document.getElementById('map-loading-overlay').classList.remove('hidden');
-            this.detectInitialLocation(); 
-        }, 300);
-    },
-
-    showMapLoading: function() {
-        const msgDiv = document.getElementById('location-msg');
-        // Usamos uma mensagem temporária de cor azul ou neutra
-        msgDiv.innerHTML = `<span style="color: #666; display: flex; align-items: center; gap: 0.5rem;"><i data-lucide="loader-2" class="spin-animate" width="16"></i> Buscando sua localização...</span>`;
-        msgDiv.classList.remove('hidden');
-        lucide.createIcons();
-    },
-
-    detectInitialLocation: function() {
-        // Se não tiver GPS ou demorar muito, remove o loading após 3s
-        const loadingTimeout = setTimeout(() => {
-            document.getElementById('map-loading-overlay').classList.add('hidden');
-        }, 5000);
-
-        if (!navigator.geolocation) return;
-
-        navigator.geolocation.getCurrentPosition(
-            (pos) => {
-                clearTimeout(loadingTimeout);
-                if(this.mapInstance) {
-                    this.mapInstance.flyTo([pos.coords.latitude, pos.coords.longitude], 17, { animate: true, duration: 1.5 });
-                    // Remove o loading quando achar
-                    setTimeout(() => {
-                        document.getElementById('map-loading-overlay').classList.add('hidden');
-                    }, 1000);
-                }
-            },
-            (err) => {
-                clearTimeout(loadingTimeout);
-                document.getElementById('map-loading-overlay').classList.add('hidden');
-                console.log("GPS erro:", err);
-            },
-            { enableHighAccuracy: true, timeout: 8000 }
-        );
-    },
-
-    closeMapModal: function() {
-        document.getElementById('map-modal').classList.add('hidden');
-    },
-
-    confirmMapLocation: function() {
-        if (!this.mapInstance) return;
-        const center = this.mapInstance.getCenter();
-        this.selectedLat = center.lat;
-        this.selectedLng = center.lng;
-        this.currentLocationLink = `https://maps.google.com/?q=${center.lat},${center.lng}&z=19`;
-
-        const msgDiv = document.getElementById('location-msg');
-        msgDiv.innerHTML = `<span class="location-success"><i data-lucide="map-pin" width="12"></i> Local selecionado!</span>`;
-        msgDiv.classList.remove('hidden');
-
-        this.reverseGeocode(center.lat, center.lng);
-        this.closeMapModal();
-        lucide.createIcons();
-    },
-
-    // --- NO GPS AUTOMÁTICO (CORRIGIDO) ---
-    getCurrentLocation: function() {
-        if (!navigator.geolocation) {
-            alert('Seu navegador não suporta geolocalização.');
-            return;
-        }
-
-        const btn = document.querySelector('.btn-location-action');
-        const msgDiv = document.getElementById('location-msg');
-        
-        const originalContent = btn.innerHTML;
-        btn.innerHTML = '<i data-lucide="loader" class="spin-animate"></i>';
-        btn.classList.add('loading');
-        lucide.createIcons();
-
-        // Configurações de alta precisão
-        const options = { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 };
-
-        navigator.geolocation.getCurrentPosition(
-            (position) => {
-                const lat = position.coords.latitude;
-                const lng = position.coords.longitude;
-                
-                // --- CORREÇÃO AQUI: Link oficial do Google Maps ---
-                this.currentLocationLink = `https://maps.google.com/?q=${lat},${lng}&z=19`;
-                
-                // Se o mapa manual já tiver sido aberto, atualiza a posição dele também
-                if(this.mapInstance) {
-                    this.updateMapPosition(lat, lng);
-                }
-
-                this.reverseGeocode(lat, lng);
-
-                btn.classList.remove('loading');
-                btn.innerHTML = originalContent;
-                msgDiv.innerHTML = `<span class="location-success"><i data-lucide="check-circle" width="12"></i> Localização GPS anexada!</span>`;
-                msgDiv.classList.remove('hidden');
-                lucide.createIcons();
-            },
-            (error) => {
-                console.error(error);
-                btn.classList.remove('loading');
-                btn.innerHTML = originalContent;
-                alert('Não foi possível obter sua localização precisa.');
-                lucide.createIcons();
-            },
-            options
-        );
-    },
-
-    reverseGeocode: function(lat, lng) {
-        fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}`)
-            .then(r => r.json())
-            .then(data => {
-                if(data.address) {
-                    if(data.address.road) document.getElementById('cust-street').value = data.address.road;
-                    
-                    // Preenche Bairro
-                    if(data.address.suburb || data.address.neighbourhood) {
-                        document.getElementById('cust-district').value = data.address.suburb || data.address.neighbourhood;
-                        this.calculateDeliveryFee(); 
-                    }
-                    
-                    // CORREÇÃO: Preenche Cidade - UF
-                    const city = data.address.city || data.address.town || data.address.village || data.address.municipality || 'Caldas Novas';
-                    const state = data.address.state || 'GO';
-                    document.getElementById('cust-city').value = `${city} - ${state}`;
-
-                    if(data.address.postcode) {
-                        document.getElementById('cust-cep').value = data.address.postcode;
-                    }
-                }
-            });
-    },
+    // --- LOCAL DE ENTREGA ---
+    openMapModal() { this.deliveryMap.open(); },
+    closeMapModal() { this.deliveryMap.close(); },
+    confirmMapLocation() { this.deliveryMap.confirm(); },
 
     // --- CARRINHO & CHECKOUT ---
     loadCart: function() {
@@ -793,7 +573,11 @@ const app = {
         if (saved) { this.cart = JSON.parse(saved); this.updateCartUI(); }
     },
     saveCart: function() { localStorage.setItem('mestre_pizzas_cart', JSON.stringify(this.cart)); this.updateCartUI(); },
-    toggleCart: function() { document.getElementById('cart-sidebar').classList.toggle('hidden'); },
+    toggleCart: function() {
+        const cart = document.getElementById('cart-sidebar');
+        if (cart.open) cart.close();
+        else cart.showModal();
+    },
     
     addToCart: function(id) {
         const item = MENU_ITEMS.find(p => p.id === id);
@@ -809,7 +593,7 @@ const app = {
     },
     updateObservation: function(id, text) {
         const item = this.cart.find(i => i.internalId === id);
-        if (item) { item.observation = text; this.saveCart(); }
+        if (item) { item.observation = text; localStorage.setItem('mestre_pizzas_cart', JSON.stringify(this.cart)); }
     },
 
     checkAddressCompletion: function() {
@@ -820,28 +604,26 @@ const app = {
         
         if (name && street && district) {
             checkIcon.classList.add('completed');
-            checkIcon.setAttribute('data-lucide', 'check-circle-2'); 
+
         } else {
             checkIcon.classList.remove('completed');
         }
-        lucide.createIcons();
     },
 
     updateCartUI: function() {
         const container = document.getElementById('cart-items');
         const badge = document.getElementById('cart-count');
-        const subtotalEl = document.getElementById('cart-subtotal-value');
-        const deliveryEl = document.getElementById('cart-delivery-value');
-        const totalEl = document.getElementById('cart-total-value');
-        
-        const subtotal = this.cart.reduce((acc, item) => acc + (item.price * item.quantity), 0);
+        const active = document.activeElement;
+        const controls = [...container.querySelectorAll('button')];
+        const focused = controls.indexOf(active);
         const totalItems = this.cart.reduce((acc, item) => acc + item.quantity, 0);
 
         badge.innerText = totalItems;
         badge.classList.toggle('hidden', totalItems === 0);
 
         if (this.cart.length === 0) {
-            container.innerHTML = '<div class="empty-cart-msg">Sua bandeja está vazia.</div>';
+            container.replaceChildren();
+            if (focused >= 0) document.querySelector('.empty-cart-msg button').focus();
             document.getElementById('cart-form-area').classList.add('hidden');
             document.getElementById('cart-checkout-area').classList.add('hidden');
             return;
@@ -851,19 +633,19 @@ const app = {
         document.getElementById('cart-checkout-area').classList.remove('hidden');
 
         container.innerHTML = this.cart.map(item => `
-            <div class="cart-item">
-                <img src="${item.image}" alt="${item.name}" class="cart-item-img">
+            <div class="cart-item" role="group" aria-label="${item.name}">
+                <img src="${item.image}" alt="" class="cart-item-img">
                 <div class="cart-item-info">
                     <div class="cart-item-header">
                         <span class="item-name">${item.name}</span>
                         <span class="item-price">R$ ${(item.price * item.quantity).toFixed(2).replace('.', ',')}</span>
                     </div>
-                    <input type="text" class="obs-input" placeholder="Obs: ex. sem cebola" value="${item.observation || ''}" onchange="app.updateObservation('${item.internalId}', this.value)">
+                    <input type="text" class="obs-input" placeholder="Obs: ex. sem cebola" aria-label="Observação para ${item.name}" oninput="app.updateObservation('${item.internalId}', this.value)">
                     <div class="cart-item-footer">
                         <div class="qty-wrapper">
-                            <button class="qty-btn" onclick="app.updateQuantity('${item.internalId}', -1)">-</button>
+                            <button class="qty-btn" aria-label="Diminuir quantidade" onclick="app.updateQuantity('${item.internalId}', -1)">-</button>
                             <span class="qty-val">${item.quantity}</span>
-                            <button class="qty-btn" onclick="app.updateQuantity('${item.internalId}', 1)">+</button>
+                            <button class="qty-btn" aria-label="Aumentar quantidade" onclick="app.updateQuantity('${item.internalId}', 1)">+</button>
                         </div>
                         <button class="remove-btn" onclick="app.removeFromCart('${item.internalId}')"><i data-lucide="trash-2" width="14"></i> Remover</button>
                     </div>
@@ -871,7 +653,22 @@ const app = {
             </div>
         `).join('');
 
-        // ATUALIZA OS VALORES NA TELA
+        container.querySelectorAll('.obs-input').forEach((input, i) => {
+            input.value = this.cart[i].observation || '';
+        });
+        if (focused >= 0) {
+            const buttons = container.querySelectorAll('button');
+            buttons[Math.min(focused, buttons.length - 1)]?.focus({ preventScroll: true });
+        }
+        this.updateCartTotals();
+        window.lucide?.createIcons();
+    },
+
+    updateCartTotals() {
+        const subtotalEl = document.getElementById('cart-subtotal-value');
+        const deliveryEl = document.getElementById('cart-delivery-value');
+        const totalEl = document.getElementById('cart-total-value');
+        const subtotal = this.cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
         const totalFinal = subtotal + this.deliveryFee;
 
         subtotalEl.innerText = `R$ ${subtotal.toFixed(2).replace('.', ',')}`;
@@ -886,7 +683,6 @@ const app = {
         totalEl.innerText = `R$ ${totalFinal.toFixed(2).replace('.', ',')}`;
         
         this.checkAddressCompletion();
-        lucide.createIcons();
     },
 
     // --- Checkout (Envia taxa no WhatsApp) ---
